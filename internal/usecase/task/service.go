@@ -209,8 +209,6 @@ func (s *Service) generateRecurringTasks(ctx context.Context, template *taskdoma
 	dates := s.calculateRecurrenceDates(template.Recurrence, now)
 
 	for _, date := range dates {
-		scheduledAt := time.Date(date.Year(), date.Month(), date.Day(), 9, 0, 0, 0, time.UTC)
-
 		childTask := &taskdomain.Task{
 			Title:              template.Title,
 			Description:        template.Description,
@@ -224,8 +222,6 @@ func (s *Service) generateRecurringTasks(ctx context.Context, template *taskdoma
 		if err != nil {
 			continue
 		}
-
-		_ = scheduledAt
 	}
 }
 
